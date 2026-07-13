@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANTI-GRAVITY — Defying the Laws of Physics</title>
+    <meta name="description" content="Embark on a cinematic, interactive parallax journey into a zero-gravity universe where physics bend, rotate, and react to your touch. Built with Three.js, GSAP, and ScrollTrigger.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader Overlay -->
+    <div id="loader" class="loader-overlay">
+        <div class="loader-content">
+            <div class="cube-container">
+                <div class="floating-cube">
+                    <div class="face front"></div>
+                    <div class="face back"></div>
+                    <div class="face left"></div>
+                    <div class="face right"></div>
+                    <div class="face top"></div>
+                    <div class="face bottom"></div>
+                </div>
+                <div class="pulse-ring"></div>
+            </div>
+            <div class="loader-text">
+                <span class="glitch-text" data-text="GRAVITY DEPARTING">GRAVITY DEPARTING</span>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="loader-progress"></div>
+                </div>
+                <div class="loader-percentage" id="loader-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <div class="custom-cursor-glow" id="custom-cursor-glow"></div>
+
+    <!-- Global Progress & HUD -->
+    <header class="hud-header">
+        <div class="hud-logo">
+            <span class="logo-accent">//</span> ANTI-GRAVITY
+        </div>
+        <nav class="hud-nav">
+            <ul>
+                <li><a href="#hero" class="nav-link active" data-sec="0">01. Launch</a></li>
+                <li><a href="#leaving-earth" class="nav-link" data-sec="1">02. Ascent</a></li>
+                <li><a href="#zero-gravity" class="nav-link" data-sec="2">03. Float</a></li>
+                <li><a href="#gravity-manipulation" class="nav-link" data-sec="3">04. Invert</a></li>
+                <li><a href="#black-hole" class="nav-link" data-sec="4">05. Horizon</a></li>
+                <li><a href="#wormhole" class="nav-link" data-sec="5">06. Singularity</a></li>
+                <li><a href="#future-city" class="nav-link" data-sec="6">07. Metropolis</a></li>
+                <li><a href="#physics-lab" class="nav-link" data-sec="7">08. Sandbox</a></li>
+                <li><a href="#statistics" class="nav-link" data-sec="8">09. Telemetry</a></li>
+                <li><a href="#contact" class="nav-link" data-sec="9">10. Transmission</a></li>
+            </ul>
+        </nav>
+        <div class="hud-status">
+            <span class="status-indicator"></span> SYSTEM: ONLINE
+        </div>
+        <!-- Progress bar across top of viewport -->
+        <div class="scroll-progress-line" id="scroll-progress-line"></div>
+    </header>
+
+    <!-- Side HUD coordinates / section names -->
+    <div class="hud-left">
+        <div class="coordinates">LAT: 45.1097° N | LON: 122.6801° W</div>
+        <div class="telemetry">G-FORCE: <span id="hud-gforce">1.00</span>G</div>
+    </div>
+    
+    <div class="hud-right">
+        <div class="current-section-hud">SEC_01 // HERO</div>
+        <div class="scroll-prompt-indicator">
+            <span>SCROLL</span>
+            <div class="indicator-arrow"></div>
+        </div>
+    </div>
+
+    <!-- WebGL Canvas for 3D renderings -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Main scroll wrapper for Lenis smooth scroll -->
+    <main class="scroll-container">
+        
+        <!-- SECTION 1: HERO -->
+        <section id="hero" class="content-section first-section">
+            <div class="section-wrapper hero-wrapper">
+                <div class="hero-text-block">
+                    <h1 class="split-title" id="main-title">
+                        <span>ANTI-GRAVITY</span>
+                    </h1>
+                    <p class="subtitle fade-up">Experience a World Beyond Physics</p>
+                    <div class="hero-cta-group fade-up">
+                        <button class="btn btn-magnetic" id="btn-journey">
+                            <span>Begin Journey</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </div>
+                </div>
+                <div class="mouse-indicator-container">
+                    <div class="mouse-scroll-icon">
+                        <span class="wheel"></span>
+                    </div>
+                    <span class="scroll-label">DISCOVER ZERO-G</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: LEAVING EARTH -->
+        <section id="leaving-earth" class="content-section">
+            <div class="section-wrapper">
+                <div class="grid-content two-col">
+                    <div class="text-content">
+                        <span class="section-tag">// SECTION 02</span>
+                        <h2 class="section-title">Leaving Earth</h2>
+                        <p class="lead-paragraph">As the pull of terrestrial mass begins to decline, the atmosphere dissolves from a deep azure sky to the cold, silent vacuum of deep space.</p>
+                        <p class="body-paragraph text-slate">Atmospheric pressure drops to absolute zero. Everyday items—cups, water droplets, scientific logs—slip free of their anchors, drifting skyward in beautiful, weightless loops.</p>
+                    </div>
+                    <div class="visual-placeholder glass-card hover-tilt">
+                        <div class="telemetry-display">
+                            <div class="tel-row"><span>ALTITUDE</span> <span id="tel-alt">12,400 KM</span></div>
+                            <div class="tel-row"><span>ATM PRESSURE</span> <span id="tel-press">0.024 kPa</span></div>
+                            <div class="tel-row"><span>ESCAPE VELOCITY</span> <span>11.2 KM/S</span></div>
+                            <div class="tel-progress-track"><div class="tel-progress-fill" style="width: 75%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: ZERO GRAVITY WORLD -->
+        <section id="zero-gravity" class="content-section">
+            <div class="section-wrapper">
+                <div class="grid-content two-col-reverse">
+                    <div class="visual-placeholder glass-card hover-tilt">
+                        <div class="geometric-diagram">
+                            <svg viewBox="0 0 200 200" class="morph-svg">
+                                <polygon points="100,20 170,80 150,160 50,160 30,80" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+                                <polygon points="100,50 150,90 130,140 70,140 50,90" fill="none" stroke="var(--secondary)" stroke-dasharray="4" stroke-width="1"/>
+                                <circle cx="100" cy="100" r="10" fill="var(--accent)" class="core-node"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-content">
+                        <span class="section-tag">// SECTION 03</span>
+                        <h2 class="section-title">Zero Gravity World</h2>
+                        <p class="lead-paragraph">An environment devoid of vectors. Floating architectural structures, cubes, glass spheres, and geometric clocks rotate on arbitrary axes.</p>
+                        <p class="body-paragraph text-slate">Without a persistent down, spatial relations collapse into a fluid mosaic. Move your mouse to cast gravity-bending energy currents, redirecting the slow-moving objects floating around your cursor.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: GRAVITY MANIPULATION -->
+        <section id="gravity-manipulation" class="content-section">
+            <div class="section-wrapper">
+                <div class="title-centered">
+                    <span class="section-tag">// SECTION 04</span>
+                    <h2 class="section-title">Gravity Manipulation</h2>
+                    <p class="lead-paragraph max-w-lg">Alter physics on the fly. Drag, scroll, and trigger sudden directional changes. Objects fall upward, horizontal planes rotate, and coordinates invert.</p>
+                </div>
+                <div class="cards-deck">
+                    <div class="glass-card hover-tilt interact-card">
+                        <div class="card-icon">⚡</div>
+                        <h3>VECTOR INVERSION</h3>
+                        <p>Reverse the gravity constant instantly. Watch floating debris pivot dynamically towards the sky.</p>
+                    </div>
+                    <div class="glass-card hover-tilt interact-card">
+                        <div class="card-icon">🌀</div>
+                        <h3>ANGULAR TORQUE</h3>
+                        <p>Rotate whole architectural platforms on a 3-axis axis system, re-orienting spatial perspective.</p>
+                    </div>
+                    <div class="glass-card hover-tilt interact-card">
+                        <div class="card-icon">💫</div>
+                        <h3>MAGNETIC ANCHOR</h3>
+                        <p>Use your cursor as a heavy gravity emitter, attracting local dust clouds and structural plates.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: BLACK HOLE -->
+        <section id="black-hole" class="content-section">
+            <div class="section-wrapper">
+                <div class="grid-content two-col">
+                    <div class="text-content">
+                        <span class="section-tag">// SECTION 05</span>
+                        <h2 class="section-title">The Horizon</h2>
+                        <p class="lead-paragraph">Entering the zone of infinite mass. Light bends, time dilates, and space-time itself becomes an active, warping ocean.</p>
+                        <p class="body-paragraph text-slate">As you scroll closer, the camera's path bends towards the event horizon. The surrounding space stars stretch, chromatic aberration intensifies, and the interface vibrates with gravitational friction.</p>
+                    </div>
+                    <div class="visual-placeholder glass-card singularity-hud">
+                        <div class="singularity-label">SINGULARITY INBOUND</div>
+                        <div class="distortion-meter">
+                            <div class="meter-bar"><div class="meter-fill" id="distortion-fill"></div></div>
+                            <div class="meter-labels">
+                                <span>0.00</span>
+                                <span>TIME DILATION LEVEL</span>
+                                <span id="dilation-val">100.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: THE WORMHOLE -->
+        <section id="wormhole" class="content-section">
+            <div class="section-wrapper">
+                <div class="tunnel-overlay-text">
+                    <span class="section-tag">// SECTION 06</span>
+                    <h2 class="section-title text-center text-glow">Inside the Wormhole</h2>
+                    <p class="subtitle text-center">Travelling at speeds beyond relative perception.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: FUTURE CITY -->
+        <section id="future-city" class="content-section">
+            <div class="section-wrapper">
+                <div class="grid-content two-col-reverse">
+                    <div class="cards-grid">
+                        <div class="glass-card hover-tilt city-info-card">
+                            <h4>HOLO-INFRASTRUCTURE</h4>
+                            <p>Buildings structurally anchored using anti-gravity compression fields instead of heavy steel foundations.</p>
+                        </div>
+                        <div class="glass-card hover-tilt city-info-card">
+                            <h4>HOVER ROADWAYS</h4>
+                            <p>Superconductive ribbons that support high-speed cargo capsules, winding organically around towers.</p>
+                        </div>
+                    </div>
+                    <div class="text-content">
+                        <span class="section-tag">// SECTION 07</span>
+                        <h2 class="section-title">Anti-Gravity Metropolis</h2>
+                        <p class="lead-paragraph">A civilization built free from gravitational restraints. Floating skyscrapers climb into the cosmos connected by pure energy bridges.</p>
+                        <p class="body-paragraph text-slate">Hovering platforms serve as landing zones for airborne transit, while robotic systems maintain atmospheric anchors using particle beams.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: INTERACTIVE PHYSICS LAB -->
+        <section id="physics-lab" class="content-section">
+            <div class="section-wrapper">
+                <div class="title-centered">
+                    <span class="section-tag">// SECTION 08</span>
+                    <h2 class="section-title">Interactive Physics Sandbox</h2>
+                    <p class="lead-paragraph max-w-lg">Click, drag, and throw planets and cubes inside the container. Modify gravity fields dynamically to create orbits or collision waves.</p>
+                </div>
+                <div class="physics-workspace glass-card" id="physics-container">
+                    <div class="physics-instructions">
+                        <p>🖱️ Click and drag elements to throw them | Use mouse velocity to create custom orbits</p>
+                    </div>
+                    <div class="physics-controls">
+                        <button class="btn btn-sm btn-outline active" id="btn-gravity-normal">Earth (9.8 m/s²)</button>
+                        <button class="btn btn-sm btn-outline" id="btn-gravity-zero">Zero Gravity (0G)</button>
+                        <button class="btn btn-sm btn-outline" id="btn-gravity-reverse">Reverse (-5 m/s²)</button>
+                        <button class="btn btn-sm btn-outline" id="btn-physics-reset">Reset Scene</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9: TELEMETRY & STATISTICS -->
+        <section id="statistics" class="content-section">
+            <div class="section-wrapper">
+                <div class="grid-content two-col">
+                    <div class="text-content">
+                        <span class="section-tag">// SECTION 09</span>
+                        <h2 class="section-title">System Telemetry</h2>
+                        <p class="lead-paragraph">Monitoring spatial metrics across the quantum boundary. Real-time telemetry feed from probe navigation computers.</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box glass-card">
+                            <div class="stat-number" data-target="99.99">0.00</div>
+                            <div class="stat-label">TIME WARPING DETECTOR</div>
+                        </div>
+                        <div class="stat-box glass-card">
+                            <div class="stat-number" data-target="1048">0</div>
+                            <div class="stat-label">ANTI-GRAVITY PARTICLES</div>
+                        </div>
+                        <div class="stat-box glass-card">
+                            <div class="stat-number" data-target="864">0</div>
+                            <div class="stat-label">HOLO-ROAD CAPACITY (TEU)</div>
+                        </div>
+                        <div class="stat-box glass-card">
+                            <div class="stat-number" data-target="0">9.81</div>
+                            <div class="stat-label">G-FORCE RESIDUAL (G)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 10: CONTACT / TRANSMISSION -->
+        <section id="contact" class="content-section last-section">
+            <div class="section-wrapper">
+                <div class="grid-content two-col">
+                    <div class="text-content">
+                        <span class="section-tag">// SECTION 10</span>
+                        <h2 class="section-title">Establish Transmission</h2>
+                        <p class="lead-paragraph">Send your telemetry packet. Let's build the future of zero-gravity web architectures together.</p>
+                        <div class="contact-details text-slate">
+                            <p>🛰️ Deep-Space Node: <strong>node-342.sol-system</strong></p>
+                            <p>📧 Communications: <strong>antigravity@gemini.deepmind.com</strong></p>
+                            <p>🌐 Project Base: <strong>Google DeepMind Advanced Coding</strong></p>
+                        </div>
+                    </div>
+                    <div class="glass-card contact-form-card">
+                        <form id="transmission-form" onsubmit="event.preventDefault(); alert('Transmission uplink successful.');">
+                            <div class="form-group">
+                                <label for="form-name">CALL SIGN / NAME</label>
+                                <input type="text" id="form-name" required placeholder="PILOT_ONE">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-email">COMM FREQUENCY / EMAIL</label>
+                                <input type="email" id="form-email" required placeholder="pilot@sol.net">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-msg">TRANSMISSION CONTENT</label>
+                                <textarea id="form-msg" rows="4" required placeholder="Enter coordinates, query details, or spatial notes..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-magnetic w-full">
+                                <span>Send Uplink</span>
+                                <div class="btn-glow"></div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <footer class="footer">
+                    <div class="footer-divider"></div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2026 ANTI-GRAVITY EXPERIMENTAL ORBIT. ALL RIGHTS RESERVED.</p>
+                        <p>DESIGNED FOR NEURAL WEB CHANNELS.</p>
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts -->
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
